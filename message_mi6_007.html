@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b08">
+  <title>MI6 — Message sécurisé</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 28px 18px; color: #b7ffc9;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(0,255,110,.11), transparent 58%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px),
+        #030806;
+      font-family: "Courier New", monospace;
+    }
+    .screen {
+      width: min(760px, 100%); position: relative; overflow: hidden;
+      border: 1px solid rgba(89,255,145,.48); border-radius: 12px;
+      padding: clamp(24px, 5vw, 48px);
+      background: rgba(3, 13, 8, .91);
+      box-shadow: 0 0 28px rgba(0,255,110,.13), inset 0 0 34px rgba(0,255,110,.035);
+    }
+    .screen::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(transparent 50%, rgba(0,0,0,.16) 50%);
+      background-size: 100% 4px; opacity: .35;
+    }
+    .top, .message { position: relative; }
+    .top { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      padding-bottom: 18px; border-bottom: 1px solid rgba(89,255,145,.28);
+      color:#70e994; font-size:12px; letter-spacing:.16em; }
+    .alert { color:#e4ffeb; text-shadow:0 0 10px rgba(90,255,145,.7); }
+    h1 { margin: 28px 0 8px; font-size:clamp(24px, 5vw, 38px);
+      letter-spacing:.12em; color:#d5ffe0; text-shadow:0 0 16px rgba(82,255,137,.45); }
+    .subtitle { margin:0 0 30px; color:#67d987; font-size:13px; letter-spacing:.12em; }
+    .message { font-size:clamp(15px, 2.4vw, 18px); line-height:1.85; white-space:pre-line; }
+    .message p { margin:0 0 18px; }
+    .signature { margin-top:28px; color:#e0ffe8; letter-spacing:.2em; }
+    .footer { position:relative; margin-top:32px; padding-top:14px;
+      border-top:1px solid rgba(89,255,145,.22); color:#438e5b;
+      font-size:11px; letter-spacing:.13em; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .dot { display:inline-block; width:7px; height:7px; border-radius:50%;
+      background:#68ff91; box-shadow:0 0 9px #68ff91; margin-right:8px; }
+    @media (prefers-reduced-motion:no-preference) {
+      .screen { animation: appear .8s ease-out both; }
+      @keyframes appear { from { opacity:0; transform:translateY(8px); } to {opacity:1; transform:none;} }
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" role="main">
+    <div class="top">
+      <span>MI6 // SECURE CHANNEL</span>
+      <span class="alert">● TRANSMISSION RECEIVED</span>
+    </div>
+    <h1>TOP SECRET</h1>
+    <p class="subtitle">DOSSIER 007 — MESSAGE PERSONNEL</p>
+    <section class="message">
+      <p>Ici M. J'espère que vous êtes prêt, car une mission de la plus haute importance vient de vous être confiée.</p>
+      <p>Votre objectif, si toutefois vous l'acceptez, est le suivant : choisir un film parmi ceux qui vous font envie et accompagner votre partenaire de mission pour une séance de cinéma tous les deux.</p>
+      <p>Au programme : du grand cinéma, du suspense, de l'action, peut-être quelques explosions… et surtout un moment rien qu'à deux.</p>
+      <p>Le choix du film vous appartient, Agent 007. Vous avez carte blanche.</p>
+      <p>Bonne chance, Agent.</p>
+      <p class="signature">— M.</p>
+    </section>
+    <div class="footer">
+      <span><span class="dot"></span>CONNEXION SÉCURISÉE</span>
+      <span>CLASSIFICATION : CONFIDENTIELLE</span>
+    </div>
+  </main>
+</body>
+</html>
